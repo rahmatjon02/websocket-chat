@@ -1,0 +1,329 @@
+:root {
+  --bg-base: #f3efe7;
+  --bg-strong: #d9e7f4;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-strong: rgba(16, 24, 40, 0.78);
+  --line: rgba(17, 24, 39, 0.08);
+  --ink: #142033;
+  --muted: #6a7485;
+  --accent: #1f7ae0;
+  --accent-strong: #1358a7;
+  --bubble-own: #d8ebff;
+  --bubble-other: rgba(255, 255, 255, 0.86);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(31, 122, 224, 0.2), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(255, 180, 95, 0.18), transparent 28%),
+    linear-gradient(135deg, var(--bg-base), var(--bg-strong));
+  color: var(--ink);
+}
+
+body {
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.shell {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.shellCenter {
+  display: grid;
+  place-items: center;
+}
+
+.authCard {
+  width: min(100%, 520px);
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 32px;
+  padding: 32px;
+  box-shadow: 0 28px 90px rgba(18, 34, 62, 0.15);
+  backdrop-filter: blur(24px);
+}
+
+.authIntro h1,
+.conversationHeader h1 {
+  margin: 10px 0 8px;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.authTabs {
+  display: flex;
+  gap: 10px;
+  margin: 28px 0 20px;
+}
+
+.tabButton,
+.ghostButton,
+.primaryButton {
+  border: 0;
+  border-radius: 16px;
+  padding: 12px 18px;
+}
+
+.tabButton {
+  background: rgba(20, 32, 51, 0.06);
+  color: var(--ink);
+}
+
+.tabButton.active {
+  background: var(--ink);
+  color: white;
+}
+
+.authForm,
+.createChatForm,
+.composer {
+  display: grid;
+  gap: 14px;
+}
+
+.authForm label,
+.createChatForm,
+.composer {
+  width: 100%;
+}
+
+.authForm label {
+  display: grid;
+  gap: 8px;
+}
+
+input {
+  width: 100%;
+  border: 1px solid rgba(20, 32, 51, 0.08);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  padding: 14px 16px;
+  color: var(--ink);
+}
+
+.primaryButton {
+  background: linear-gradient(135deg, var(--accent), #4e9eff);
+  color: white;
+  box-shadow: 0 12px 28px rgba(31, 122, 224, 0.28);
+}
+
+.primaryButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ghostButton {
+  background: rgba(20, 32, 51, 0.07);
+  color: var(--ink);
+}
+
+.errorText {
+  margin: 0;
+  color: #b42318;
+}
+
+.messenger {
+  min-height: calc(100vh - 48px);
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 34px;
+  overflow: hidden;
+  box-shadow: 0 28px 100px rgba(17, 24, 39, 0.16);
+  backdrop-filter: blur(28px);
+}
+
+.sidebar {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 18px;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(250, 252, 255, 0.88), rgba(233, 240, 248, 0.8));
+  border-right: 1px solid var(--line);
+}
+
+.sidebarTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.sidebarTop h2 {
+  margin: 6px 0 4px;
+}
+
+.createChatForm {
+  grid-template-columns: 1fr;
+}
+
+.chatList {
+  display: grid;
+  gap: 10px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.chatRow {
+  text-align: left;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.chatRow:hover,
+.chatRow.active {
+  transform: translateY(-1px);
+  border-color: rgba(31, 122, 224, 0.28);
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+}
+
+.chatRowHeader,
+.bubbleMeta,
+.conversationHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.chatRowHeader span,
+.bubbleMeta span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.chatRow p,
+.bubble p,
+.emptyState p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.conversation {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.45), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(240, 246, 255, 0.72));
+}
+
+.conversationHeader {
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.messageStream {
+  overflow: auto;
+  padding: 24px 28px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.bubble {
+  max-width: min(100%, 680px);
+  padding: 16px 18px;
+  border-radius: 22px 22px 22px 8px;
+  background: var(--bubble-other);
+  box-shadow: 0 8px 26px rgba(18, 34, 62, 0.08);
+}
+
+.bubbleOwn {
+  justify-self: end;
+  background: var(--bubble-own);
+  border-radius: 22px 22px 8px 22px;
+}
+
+.bubbleMeta {
+  align-items: baseline;
+}
+
+.bubble p {
+  color: var(--ink);
+}
+
+.emptyState {
+  align-self: center;
+  justify-self: center;
+  text-align: center;
+  max-width: 380px;
+}
+
+.emptyState h3 {
+  margin-bottom: 10px;
+}
+
+.composer {
+  grid-template-columns: 1fr auto;
+  padding: 18px 28px 28px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 980px) {
+  .messenger {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    padding: 12px;
+  }
+
+  .authCard,
+  .sidebar,
+  .conversationHeader,
+  .messageStream,
+  .composer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .composer {
+    grid-template-columns: 1fr;
+  }
+}
